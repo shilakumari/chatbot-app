@@ -202,19 +202,36 @@ Stored in the MongoDB `conversations` collection. A conversation includes its ow
 
 ### Frontend lint
 
-```powershell
 cd frontend
 npm run lint
-```
 
 ### Frontend production build
 
-```powershell
 cd frontend
 npm run build
-```
 
-The current backend test suite includes an application-context loading test.
+
+### Deployment Instructions
+For deployement, first push 'chatbot-app' on github
+
+- Frontend on Vercel(chatbot-app/frontend)
+	Create Vercel account, click Sign Up.
+	Select Continue with GitHub.
+	'Create New' project.
+	Give Vercel permission to access your repository.
+		Choose -> Only select repositories -> select and deploy.
+		Before deploye -> set 'Environment Variable' 
+			NEXT_PUBLIC_API_BASE_URL : https://chatbot-app-xg34.onrender.com
+	https://chatbot-app-sage-sigma.vercel.app/
+
+- Backend on Render(chatbot-app/backend)
+	Create a Dockerfile.
+	Go to Render and Sign in.
+	  Dashboard -> Click New -> Connect to GitHub -> Select repository
+	  Configure 'Environment Variables' on Render, choose .env file from local to configuration.
+	  Then Deploye.
+	https://chatbot-app-xg34.onrender.com
+
 This project demonstrates a full-stack application flow: 
 	a Next.js client authenticates with a Spring Boot API, receives a JWT, sends protected chat requests, 
 	and persists user-owned conversations in MongoDB while obtaining AI responses from an external provider.
